@@ -124,6 +124,15 @@ function toTensor(canvas: HTMLCanvasElement): Float32Array {
   const scale = Math.min(IMG_SIZE / canvas.width, IMG_SIZE / canvas.height)
   const dw = Math.max(1, Math.round(canvas.width * scale))
   const dh = Math.max(1, Math.round(canvas.height * scale))
+  ctx.drawImage(canvas, Math.round((IMG_SIZE - dw) / 2), Math.round((IMG_SIZE - dh) / 2), dw, dh)
+  const px = ctx.getImageData(0, 0, IMG_SIZE, IMG_SIZE).data
+  const area = IMG_SIZE * IMG_SIZE
+  const data = new Float32Array(area * 3)
+  for (let i = 0; i < area; i += 1) {
+    data[i] = (px[i * 4] / 255 - 0.5) / 0.5
+    data[area + i] = (px[i * 4 + 1] / 255 - 0.5) / 0.5
+    data[area * 2 + i] = (px[i * 4 + 2] / 255 - 0.5) / 0.5
+  }
   out.width = 0
   out.height = 0
   return data
