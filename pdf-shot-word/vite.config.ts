@@ -1,0 +1,9 @@
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+export default defineConfig({
+  plugins: [vue()],
+  clearScreen: false,
+  server: { port: 5181, strictPort: true },
+  build: { chunkSizeWarningLimit: 2000 }
+})

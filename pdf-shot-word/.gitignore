@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+target/
+scratch/
+icons/
+icons-src/
+public/
+build.log
+*.log
+*.onnx
+*.wasm
+*.gz
+*.sqlite
